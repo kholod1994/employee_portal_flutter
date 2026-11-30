@@ -206,10 +206,13 @@ class ApiService {
       final baseSalary = _readAmount(data, const [
             'baseSalary',
             'base_salary',
-            'netSalary',
-            'net_salary',
           ]) ??
           0.0;
+
+      final netSalary = _readAmount(data, const [
+            'netSalary',
+            'net_salary',
+          ]);
 
       return PayrollSummary(
         payPeriod: data['payPeriod']?.toString().trim().isNotEmpty == true
@@ -218,8 +221,13 @@ class ApiService {
         isApproved: (data['isApproved'] == true || approvedAt != null),
         approvedAt: approvedAt,
         baseSalary: baseSalary,
+        explicitNetSalary: netSalary,
         allowances: _readLineItems(data['allowances']),
         deductions: _readLineItems(data['deductions']),
+        paymentMethod: data['paymentMethod']?.toString(),
+        bankName: data['bankName']?.toString(),
+        accountNumber: data['accountNumber']?.toString(),
+        notes: data['notes']?.toString(),
       );
     } catch (_) {
       // خادم قديم أو مقطوع: نرجع للتقدير المحلي بدل أن تفشل الشاشة.

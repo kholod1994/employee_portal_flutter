@@ -196,6 +196,95 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ],
+              if (payrollAvailable && payroll.isApproved) ...[
+                const SizedBox(height: 14),
+                GestureDetector(
+                  onTap: () => Navigator.pushNamed(context, '/payroll'),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF065F46), Color(0xFF047857)],
+                      ),
+                      borderRadius: BorderRadius.circular(18),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF059669).withValues(alpha: 0.22),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.16),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.payments_rounded,
+                            color: Colors.white,
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'تنبيه الراتب (${payroll.payPeriod})',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(alpha: 0.2),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: const Text(
+                                      'معتمد',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                'تم اعتماد وصرف صافي الراتب: ${_formatCurrency(payroll.netSalary)} د.ل',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_back_ios_new_rounded,
+                          color: Colors.white70,
+                          size: 15,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 26),
               const Text(
                 'الخدمات',
@@ -241,12 +330,12 @@ class HomeScreen extends StatelessWidget {
                   ),
                   _ServiceCard(
                     icon: Icons.payments_rounded,
-                    title: 'راتبك',
+                    title: 'المالية',
                     description: payrollAvailable && payroll.isApproved
                         ? 'صافي الراتب المعتمد: ${_formatCurrency(payroll.netSalary)} د.ل'
                         : (payrollAvailable
                             ? 'بانتظار اعتماد كشف الراتب'
-                            : 'ستظهر البيانات المالية بعد اعتماد الكشف'),
+                            : 'ستظهر البيانات بعد اعتماد الكشف'),
                     route: '/payroll',
                     indicator: payrollAvailable && payroll.isApproved
                         ? 'معتمد'

@@ -46,15 +46,22 @@ class NotificationsScreen extends StatelessWidget {
                   onTap: () async {
                     try {
                       await provider.markNotificationRead(notification);
-                      if (context.mounted &&
-                          (notification.type.startsWith('team_') ||
-                           notification.type.contains('permit') ||
-                           notification.type.contains('leave') ||
-                           notification.type.contains('consumable') ||
-                           notification.type.contains('memo') ||
-                           notification.type.contains('support'))) {
-                        if (provider.isManager) {
-                          Navigator.pushNamed(context, '/team-approvals');
+                      if (context.mounted) {
+                        if (notification.type.contains('payroll') ||
+                            notification.type.contains('راتب') ||
+                            notification.type.contains('مرتب') ||
+                            notification.title.contains('مرتب') ||
+                            notification.title.contains('الراتب')) {
+                          Navigator.pushNamed(context, '/payroll');
+                        } else if (notification.type.startsWith('team_') ||
+                            notification.type.contains('permit') ||
+                            notification.type.contains('leave') ||
+                            notification.type.contains('consumable') ||
+                            notification.type.contains('memo') ||
+                            notification.type.contains('support')) {
+                          if (provider.isManager) {
+                            Navigator.pushNamed(context, '/team-approvals');
+                          }
                         }
                       }
                     } catch (error) {
@@ -85,7 +92,11 @@ class _NotificationTile extends StatelessWidget {
     Color iconColor = AppTheme.primary;
     Color iconBg = AppTheme.primary.withValues(alpha: 0.1);
 
-    if (type.contains('permit') || type.contains('إذن')) {
+    if (type.contains('payroll') || type.contains('مرتب') || type.contains('راتب') || notification.title.contains('مرتب') || notification.title.contains('الراتب')) {
+      icon = Icons.payments_rounded;
+      iconColor = const Color(0xFF059669); // Emerald
+      iconBg = const Color(0xFFD1FAE5);
+    } else if (type.contains('permit') || type.contains('إذن')) {
       icon = Icons.access_time_filled_rounded;
       iconColor = const Color(0xFFD97706); // Amber
       iconBg = const Color(0xFFFEF3C7);

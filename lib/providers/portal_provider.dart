@@ -230,9 +230,27 @@ class PortalProvider extends ChangeNotifier {
       final incoming = data
           .map(AppNotification.fromJson)
           .toList(growable: false);
-      _notifications = incoming;
+
+      List<AppNotification> allNotifs = List.from(incoming);
+      if (_payrollSummary != null && _payrollSummary!.isApproved) {
+        final period = _payrollSummary!.payPeriod;
+        final alreadyHas = allNotifs.any((n) =>
+            (n.type.contains('payroll') || n.title.contains('مرتب') || n.title.contains('الراتب')) &&
+            (n.title.contains(period) || n.message.contains(period)));
+        if (!alreadyHas) {
+          final pNotif = AppNotification(
+            id: 'payroll_approved_${employee.id}_$period',
+            title: 'إشعار اعتماد وصرف الراتب ($period) 💰',
+            message: 'تم اعتماد وصرف قسيمة المرتب لشهر $period بصافي ${_payrollSummary!.netSalary.toStringAsFixed(2)} د.ل.',
+            type: 'payroll',
+            createdAt: _payrollSummary!.approvedAt ?? DateTime.now(),
+          );
+          allNotifs.insert(0, pNotif);
+        }
+      }
+      _notifications = allNotifs;
       bool hasNew = false;
-      for (final notification in incoming) {
+      for (final notification in allNotifs) {
         if (notification.id.isEmpty ||
             !_shownNotificationIds.add(notification.id)) {
           continue;
@@ -257,10 +275,12 @@ class PortalProvider extends ChangeNotifier {
   Future<void> markNotificationRead(AppNotification notification) async {
     final employee = _employee;
     if (employee == null) return;
-    await ApiService.markEmployeeNotificationRead(
-      employeeId: employee.id,
-      notificationId: notification.id,
-    );
+    try {
+      await ApiService.markEmployeeNotificationRead(
+        employeeId: employee.id,
+        notificationId: notification.id,
+      );
+    } catch (_) {}
     _notifications = _notifications
         .where((item) => item.id != notification.id)
         .toList(growable: false);
