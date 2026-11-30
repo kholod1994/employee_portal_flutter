@@ -31,8 +31,65 @@
 
   <title>بوابة الموظف</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    #phone-frame {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    #flutter-app-host {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 520px) {
+      html, body {
+        background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%, #020617 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #phone-frame {
+        width: 412px;
+        height: min(860px, calc(100vh - 32px));
+        border-radius: 38px;
+        border: 10px solid #0f172a;
+        box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+      }
+      #phone-frame::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.28);
+        z-index: 9999;
+        pointer-events: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div id="phone-frame">
+    <div id="flutter-app-host"></div>
+  </div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

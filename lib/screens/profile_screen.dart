@@ -144,27 +144,27 @@ class ProfileScreen extends StatelessWidget {
                   if (employee?.branchName != null && employee!.branchName!.isNotEmpty)
                     _InfoRow(
                       label: 'الفرع',
-                      value: employee!.branchName!,
+                      value: employee.branchName!,
                     ),
                   if (employee?.sectionName != null && employee!.sectionName!.isNotEmpty)
                     _InfoRow(
                       label: 'القسم',
-                      value: employee!.sectionName!,
+                      value: employee.sectionName!,
                     ),
                   if (employee?.unitName != null && employee!.unitName!.isNotEmpty)
                     _InfoRow(
                       label: 'الوحدة',
-                      value: employee!.unitName!,
+                      value: employee.unitName!,
                     ),
                   if (employee?.directManagerName != null && employee!.directManagerName!.isNotEmpty)
                     _InfoRow(
                       label: 'المدير المباشر',
-                      value: employee!.directManagerName!,
+                      value: employee.directManagerName!,
                     ),
                   if (employee?.upperManagerName != null && employee!.upperManagerName!.isNotEmpty)
                     _InfoRow(
                       label: 'المدير الأعلى',
-                      value: employee!.upperManagerName!,
+                      value: employee.upperManagerName!,
                     ),
                   _InfoRow(
                     label: 'الوظيفة',

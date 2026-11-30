@@ -26,7 +26,7 @@ class PayrollScreen extends StatelessWidget {
       body: SafeArea(
         child: !isApproved
             ? _PendingPayroll(payroll: payroll)
-            : _PayrollDetails(payroll: payroll!),
+            : _PayrollDetails(payroll: payroll),
       ),
     );
   }

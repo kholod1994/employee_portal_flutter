@@ -4,6 +4,7 @@
 /// العقد الذي تبني عليه الشاشة، لذا بُنيت لتتوافق مع كل ما تستخدمه
 /// `consumables_screen.dart` (بيانات submittedAt/decidedAt بصيغة BigInt
 /// لأن الخادم يُرجعها كـ BIGINT ميلي‑ثانية).
+library;
 
 enum ConsumableStatus { pending, approved, rejected }
 

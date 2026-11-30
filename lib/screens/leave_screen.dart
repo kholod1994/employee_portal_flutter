@@ -78,7 +78,7 @@ class _LeaveScreenState extends State<LeaveScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DropdownButtonFormField<String>(
-                    value: type,
+                    initialValue: type,
                     decoration: const InputDecoration(labelText: 'نوع الإجازة'),
                     items: availableTypes
                         .map((t) => DropdownMenuItem(value: t, child: Text(t)))
@@ -104,8 +104,9 @@ class _LeaveScreenState extends State<LeaveScreen> {
                             if (date != null) {
                               setDialogState(() {
                                 startDate = date;
-                                if (endDate.isBefore(startDate))
+                                if (endDate.isBefore(startDate)) {
                                   endDate = startDate;
+                                }
                               });
                             }
                           },
@@ -128,8 +129,9 @@ class _LeaveScreenState extends State<LeaveScreen> {
                                 const Duration(days: 365),
                               ),
                             );
-                            if (date != null)
+                            if (date != null) {
                               setDialogState(() => endDate = date);
+                            }
                           },
                           icon: const Icon(
                             Icons.event_available_rounded,

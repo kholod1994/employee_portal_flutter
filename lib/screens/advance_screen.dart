@@ -105,7 +105,7 @@ class _AdvanceScreenState extends State<AdvanceScreen> {
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<int>(
-                    value: _selectedInstallments,
+                    initialValue: _selectedInstallments,
                     decoration: InputDecoration(
                       labelText: 'عدد أشهر السداد (الأقساط)',
                       prefixIcon: const Icon(Icons.calendar_month_outlined),

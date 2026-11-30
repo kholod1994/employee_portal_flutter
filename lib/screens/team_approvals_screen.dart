@@ -227,7 +227,7 @@ class _ApprovalCard extends StatelessWidget {
           Text(title, style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.w700)),
           const SizedBox(height: 5),
           Text(details, style: const TextStyle(color: AppTheme.muted, height: 1.5)),
-          if (extra != null) extra!,
+          ?extra,
           if (signature != null) ...[
             const SizedBox(height: 10),
             Row(
